@@ -2,7 +2,18 @@
 
 ## Version (development version)
 
+### Miscellaneous
+
+- Debug output is now controlled by R option `future.debug`, or
+  environment variable `R_FUTURE_DEBUG`, as for other future backends. R
+  option `future.mirai.debug` and environment variable
+  `R_FUTURE_MIRAI_DEBUG` are no longer used.
+
 ### Bug Fixes
+
+- [`result()`](https://future.futureverse.org/reference/result.html) on
+  a canceled and interrupted mirai future signaled a
+  `FutureInterruptError` instead of a `FutureCanceledError`.
 
 - [`listFutures()`](https://future.futureverse.org/reference/FutureBackend-class.html)
   did not list the active futures of the backend.
