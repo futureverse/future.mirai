@@ -208,7 +208,7 @@ resolved.MiraiFuture <- function(x, ...) {
 }
 
 
-#' @importFrom future result FutureInterruptError
+#' @importFrom future result FutureCanceledError FutureInterruptError
 #' @export
 result.MiraiFuture <- function(future, ...) {
   debug <- isTRUE(getOption("future.debug"))
@@ -262,10 +262,14 @@ result.MiraiFuture <- function(future, ...) {
         }
       }
 
-      future[["state"]] <- "interrupted"
       msg <- sprintf("Future (%s) of class %s %s, while running on localhost (error code %d)", label, class(future)[1], event, result)
       if (debug) mdebug(msg)
-      result <- FutureInterruptError(msg, future = future)
+      if (state %in% "canceled") {
+        result <- FutureCanceledError(msg, future = future)
+      } else {
+        future[["state"]] <- "interrupted"
+        result <- FutureInterruptError(msg, future = future)
+      }
       future[["result"]] <- result
       ## stopWorkers() may already have erased the registry
       if (FutureRegistry(reg, action = "contains", future = future)) {

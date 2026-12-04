@@ -19,6 +19,7 @@ export(mirai_cluster)
 export(mirai_multisession)
 importFrom(future,
   FutureBackend,
+  FutureCanceledError,
   FutureError,
   FutureInterruptError,
   SequentialFutureBackend,

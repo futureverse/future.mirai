@@ -9,6 +9,9 @@
 
 ## Bug Fixes
 
+ * `result()` on a canceled and interrupted mirai future signaled a
+   `FutureInterruptError` instead of a `FutureCanceledError`.
+
  * `listFutures()` did not list the active futures of the backend.
 
 
