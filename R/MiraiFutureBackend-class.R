@@ -12,6 +12,7 @@
 #' @importFrom utils capture.output
 #' @importFrom mirai status
 #' @importFrom future FutureBackend FutureError SequentialFutureBackend
+#' @keywords internal
 #' @export
 MiraiFutureBackend <- function(...) {
   status <- status()

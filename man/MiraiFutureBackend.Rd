@@ -16,3 +16,4 @@ An object of class \code{MiraiFutureBackend}.
 \description{
 Set up the future parameters.
 }
+\keyword{internal}
