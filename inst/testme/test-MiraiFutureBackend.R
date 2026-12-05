@@ -109,9 +109,7 @@ stopifnot(!isTRUE(r))
 ## Forces stopWorkers()
 plan(sequential)
 
-if (utils::packageVersion("future") >= "1.80.0-9008") {
-  stopifnot(length(future.mirai:::.debug$stack) == 0L)
-}
+stopifnot(length(future.mirai:::.debug$stack) == 0L)
 
 ## Assert FutureInterruptError
 res <- tryCatch(value(f), error = identity)
