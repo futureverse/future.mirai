@@ -2,8 +2,6 @@
 
 ## All functions
 
-- [`MiraiFutureBackend()`](https://future.mirai.futureverse.org/reference/MiraiFutureBackend.md)
-  : A future backend based on the 'mirai' framework
 - [`future.mirai`](https://future.mirai.futureverse.org/reference/future.mirai.md)
   [`future.mirai-package`](https://future.mirai.futureverse.org/reference/future.mirai.md)
   : future.mirai: Parallel Future Backend using 'mirai'
