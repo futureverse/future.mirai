@@ -11,17 +11,19 @@ Suggests:
     future.apply,
     listenv
 Title: Parallel Future Backend using 'mirai'
-Description: Implementation of the Future API <doi:10.32614/RJ-2021-048> on
-    top of the 'mirai' package <doi:10.5281/zenodo.7912722>. The backend is
-    fully compliant with the Future API, as validated by the 'future.tests'
-    conformance test suite, meaning that code using futures gives identical
-    results and behaves the same regardless of which future backend is used.
-    Futures are resolved in parallel by 'mirai' daemons on the local machine
-    or across remote machines, and, contrary to backends relying on the
-    'parallel' package and socket connections, it can run more than 125
-    parallel R processes. A common use is to parallelize existing map-reduce
-    calls via the 'futurize' package <doi:10.48550/arXiv.2601.17578>, e.g.
-    'plan(future.mirai::mirai_multisession)' followed by
+Description: Implementation of the Future API (Bengtsson, 2021,
+    <doi:10.32614/RJ-2021-048>) on top of the 'mirai' package (Gao, 2026,
+    <doi:10.5281/zenodo.7912722>). The backend is fully compliant with the
+    Future API, as validated by the 'future.tests' conformance test suite
+    (Bengtsson, 2026, <doi:10.32614/CRAN.package.future.tests>), meaning
+    that code using futures gives identical results and behaves the same
+    regardless of which future backend is used. Futures are resolved in
+    parallel by 'mirai' daemons on the local machine or across remote
+    machines, and, contrary to backends relying on the 'parallel' package
+    and socket connections, it can run more than 125 parallel R processes. A
+    common use is to parallelize existing map-reduce calls via the 'futurize'
+    package (Bengtsson, 2026, <doi:10.48550/arXiv.2601.17578>), e.g.
+    plan(future.mirai::mirai_multisession) followed by
     'lapply(xs, fcn) |> futurize()' or 'purrr::map(xs, fcn) |> futurize()'.
 Authors@R: c(
   person("Henrik", "Bengtsson",
