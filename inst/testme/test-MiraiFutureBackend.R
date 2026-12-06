@@ -122,6 +122,11 @@ r <- resolved(f)
 message("Resolved: ", r)
 stopifnot(!isTRUE(r))
 
+## Direct interruptFuture() must respect backend[["interrupts"]] == FALSE
+backend <- plan("backend")
+f <- interruptFuture(backend, future = f)
+stopifnot(f[["state"]] == "running")
+
 ## Forces stopWorkers()
 plan(sequential)
 

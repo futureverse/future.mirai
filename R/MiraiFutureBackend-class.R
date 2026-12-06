@@ -329,6 +329,17 @@ mirai_collect_future <- function(future) {
 #' @importFrom mirai stop_mirai
 #' @export
 interruptFuture.MiraiFutureBackend <- function(backend, future, ...) {
+  debug <- isTRUE(getOption("future.debug"))
+  if (debug) {
+    mdebugf_push("interruptFuture(<%s>, future = <%s>, ...) ...", class(backend)[1], class(future)[1])
+    on.exit(mdebug_pop())
+  }
+
+  if (!isTRUE(backend[["interrupts"]])) {
+    if (debug) mdebug("Skipping, because interrupts are disabled for this backend")
+    return(future)
+  }
+
   mirai <- future[["mirai"]]
   stopifnot(inherits(mirai, "mirai"))
   stop_mirai(mirai)
