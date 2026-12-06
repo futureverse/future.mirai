@@ -1,13 +1,5 @@
 prune_pkg_code <- function(env = topenv(parent.frame())) {
   void <- lapply(names(env), FUN = prune_fcn, envir = env)
-
-  fcns <- list(evalFuture, getFutureData)
-  for (fcn in fcns) {
-    if (is.function(fcn)) {
-      env <- environment(fcn)
-      void <- lapply(names(env), FUN = prune_fcn, envir = env)
-    }
-  }
 }
 
 with_assert <- function(expr, ...) { invisible(expr) }
