@@ -10,12 +10,18 @@
 #'
 #' @aliases MiraiMultisessionFutureBackend
 #' @importFrom utils capture.output
-#' @importFrom mirai status
+#' @importFrom mirai is_error_value status
 #' @importFrom future FutureBackend FutureError SequentialFutureBackend
 #' @keywords internal
 #' @export
 MiraiFutureBackend <- function(...) {
   status <- status()
+
+  daemons <- status[["daemons"]]
+  if (is_error_value(daemons)) {
+    reason <- paste(capture.output(print(daemons)), collapse = "\n")
+    stop(FutureError(sprintf("Cannot set up mirai future backend. mirai::status() failed to communicate with dispatcher: %s", reason)))
+  }
 
   if (status[["connections"]] == 0L) {
     stop(FutureError(sprintf("Mirai futures require that at least one mirai daemon is available. mirai::status() reports:\n%s", paste(capture.output(print(status)), collapse = "\n"))))
