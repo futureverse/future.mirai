@@ -11,7 +11,7 @@
 #' @aliases MiraiMultisessionFutureBackend
 #' @importFrom utils capture.output
 #' @importFrom mirai is_error_value status
-#' @importFrom future FutureBackend FutureError SequentialFutureBackend
+#' @importFrom future FutureError MultiprocessFutureBackend
 #' @keywords internal
 #' @export
 MiraiFutureBackend <- function(...) {
@@ -34,19 +34,17 @@ MiraiFutureBackend <- function(...) {
     stop(FutureError(sprintf("Mirai futures require that the mirai daemons are configured to use a dispatcher (dispatcher = TRUE). If not, there is a risk of launching an unlimited number of mirai processes. This requirement might be relaxed in future versions of the %s package. mirai::status() reports:\n%s", sQuote(.packageName), paste(capture.output(print(status)), collapse = "\n"))))
   }
 
-  core <- FutureBackend(
+  core <- MultiprocessFutureBackend(
     reg = "workers-mirai",
     dispatcher = dispatcher,
     shutdown = FALSE,
-    ...,
-    timeout = getOption("future.wait.timeout", 30 * 24 * 60 * 60),
-    delta = getOption("future.wait.interval", 0.2),
-    alpha = getOption("future.wait.alpha", 1.01)
+    ...
   )
-  core[["futureClasses"]] <- c("MiraiFuture", "MultiprocessFuture", core[["futureClasses"]])
-  core <- structure(core, class = c("MiraiFutureBackend", "MultiprocessFutureBackend", class(core)))
+  core[["futureClasses"]] <- c("MiraiFuture", core[["futureClasses"]])
+  core <- structure(core, class = c("MiraiFutureBackend", class(core)))
   core
 }
+attr(MiraiFutureBackend, "tweakable") <- attr(MultiprocessFutureBackend, "tweakable")
 
 
 #' @importFrom mirai mirai
@@ -476,3 +474,4 @@ mirai_cluster <- function(..., envir = parent.frame()) {
 class(mirai_cluster) <- c("mirai_cluster", "mirai", "multiprocess", "future", "function")
 attr(mirai_cluster, "init") <- TRUE
 attr(mirai_cluster, "factory") <- MiraiFutureBackend
+attr(mirai_cluster, "tweakable") <- attr(MiraiFutureBackend, "tweakable")

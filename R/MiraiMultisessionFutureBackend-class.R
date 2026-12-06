@@ -41,6 +41,7 @@ MiraiMultisessionFutureBackend <- function(workers = availableCores(), ...) {
 
   core
 }
+attr(MiraiMultisessionFutureBackend, "tweakable") <- c("workers", attr(MiraiFutureBackend, "tweakable"))
 
 
 
@@ -185,3 +186,4 @@ attr(mirai_multisession, "cleanup") <- function(...) {
   mirai::daemons(0)
 }
 attr(mirai_multisession, "factory") <- MiraiMultisessionFutureBackend
+attr(mirai_multisession, "tweakable") <- attr(MiraiMultisessionFutureBackend, "tweakable")
