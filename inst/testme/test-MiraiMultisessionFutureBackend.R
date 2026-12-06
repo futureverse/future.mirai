@@ -84,6 +84,12 @@ f <- future({ message("hello"); 42 }, conditions = NULL)
 v <- value(f)
 stopifnot(v == 42)
 
+## Empty immediateConditionClasses should not register immediateConditionHandlers
+f <- future(42L, conditions = structure("condition", immediateConditionClasses = character(0L)))
+cfg <- future:::getFutureBackendConfigs(f)
+stopifnot(length(cfg[["capture"]]) == 0L)
+stopifnot(identical(value(f), 42L))
+
 plan(sequential)
 
 message("- future(..., conditions = NULL) ... DONE")

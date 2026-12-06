@@ -137,12 +137,20 @@ getFutureBackendConfigs.MiraiMultisessionFuture <- function(future, ..., debug =
   if (is.null(conditionClasses)) {
     capture <- list()
   } else {
-    path <- immediateConditionsPath(rootPath = tempdir())
-    capture <- list(
-      immediateConditionHandlers = list(
-        immediateCondition = make_immediate_condition_handler(path)
+    immediateConditionClasses <- attr(conditionClasses, "immediateConditionClasses", exact = TRUE)
+    if (is.null(immediateConditionClasses)) {
+      immediateConditionClasses <- "immediateCondition"
+    }
+    if (length(immediateConditionClasses) == 0L) {
+      capture <- list()
+    } else {
+      path <- immediateConditionsPath(rootPath = tempdir())
+      capture <- list(
+        immediateConditionHandlers = list(
+          immediateCondition = make_immediate_condition_handler(path)
+        )
       )
-    )
+    }
   }
 
   list(
