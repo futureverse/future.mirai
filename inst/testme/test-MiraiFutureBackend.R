@@ -198,7 +198,8 @@ v <- value(f)
 stopifnot(v == 42)
 
 ## resolved() must not block when earlySignal = TRUE
-f_slow <- future({ Sys.sleep(2); 42L }, earlySignal = TRUE)
+f_slow <- future({ Sys.sleep(2); 42L })
+f_slow[["earlySignal"]] <- TRUE
 t0 <- proc.time()[3]
 r <- resolved(f_slow)
 dt <- proc.time()[3] - t0
