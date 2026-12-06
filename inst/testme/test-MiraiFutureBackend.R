@@ -11,14 +11,14 @@ message("*** MiraiFutureBackend ...")
 
 
 ## ---------------------------------------------------------
-## tweak.mirai_cluster()
+## tweak() on active mirai_multisession strategy
 ## ---------------------------------------------------------
-message("- tweak.mirai_cluster() ...")
+message("- tweak() on active mirai_multisession strategy ...")
 
 plan(future.mirai::mirai_multisession, workers = 2)
 stopifnot(nbrOfWorkers() == 2L)
 
-## Create a future to verify backend works after tweak
+## Create a future to verify backend works
 f <- future(42)
 v <- value(f)
 stopifnot(v == 42)
@@ -29,9 +29,25 @@ message("Resolved: ", r)
 r <- result(f)
 print(r)
 
+## Calling tweak() on the active plan must NOT shut down active daemons
+## or cancel running futures
+f_running <- future({ Sys.sleep(0.5); 99L })
+cur <- plan()
+tweaked0 <- tweak(cur)
+tweaked1 <- tweak(cur, gc = TRUE)
+stopifnot(
+  is.null(attr(tweaked1, "backend", exact = TRUE)),
+  mirai::status()[["connections"]] == 2L,
+  identical(value(f_running), 99L)
+)
+
+## The tweaked strategy works when passed to plan()
+plan(tweaked1)
+stopifnot(nbrOfWorkers() == 2L, identical(value(future(7L)), 7L))
+
 plan(sequential)
 
-message("- tweak.mirai_cluster() ... DONE")
+message("- tweak() on active mirai_multisession strategy ... DONE")
 
 
 ## ---------------------------------------------------------

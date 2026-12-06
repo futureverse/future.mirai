@@ -329,19 +329,6 @@ interruptFuture.MiraiFutureBackend <- function(backend, future, ...) {
 }
 
 
-#' @importFrom future tweak
-#' @export
-tweak.mirai_cluster <- function(strategy, ..., penvir = parent.frame()) {
-  attr(strategy, "init") <- TRUE
-  backend <- attr(strategy, "backend", exact = TRUE)
-  if (!is.null(backend)) {
-    stopWorkers(backend)
-    attr(strategy, "backend") <- NULL
-  }
-  NextMethod("tweak")
-}
-
-
 #' Mirai-based cluster futures
 #'
 #' _WARNING: This function must never be called.

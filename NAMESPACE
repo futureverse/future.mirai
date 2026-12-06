@@ -12,7 +12,6 @@ S3method(resolved,MiraiMultisessionFuture)
 S3method(result,MiraiFuture)
 S3method(result,MiraiMultisessionFuture)
 S3method(stopWorkers,MiraiFutureBackend)
-S3method(tweak,mirai_cluster)
 export(MiraiFutureBackend)
 export(MiraiMultisessionFutureBackend)
 export(mirai_cluster)
@@ -32,8 +31,7 @@ importFrom(future,
   resolved,
   result,
   run,
-  stopWorkers,
-  tweak
+  stopWorkers
 )
 importFrom(mirai,
   call_mirai,
