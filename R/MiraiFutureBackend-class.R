@@ -132,7 +132,7 @@ nbrOfWorkers.MiraiFutureBackend <- function(evaluator) {
   res <- status()
   daemons <- res[["daemons"]]
   if (is_error_value(daemons)) {
-    reason <- capture.output(print(daemons))
+    reason <- paste(capture.output(print(daemons)), collapse = "\n")
     stop(FutureError(sprintf("Cannot infer number of mirai workers. mirai::status() failed to communicate with dispatcher: %s", reason)))
   }
   
@@ -152,7 +152,7 @@ nbrOfFreeWorkers.MiraiFutureBackend <- function(evaluator, background = FALSE, .
   res <- status()
   daemons <- res[["daemons"]]
   if (is_error_value(daemons)) {
-    reason <- capture.output(print(daemons))
+    reason <- paste(capture.output(print(daemons)), collapse = "\n")
     stop(FutureError(sprintf("Cannot infer number of free mirai workers. mirai::status() failed to communicate with dispatcher: %s", reason)))
   }
   
