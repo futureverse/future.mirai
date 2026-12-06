@@ -273,7 +273,8 @@ result.MiraiFuture <- function(future, ...) {
         }
       }
 
-      msg <- sprintf("Future (%s) of class %s %s, while running on localhost (error code %d)", label, class(future)[1], event, result)
+      where <- if (inherits(future, "MiraiMultisessionFuture")) "localhost" else "a mirai daemon"
+      msg <- sprintf("Future (%s) of class %s %s, while running on %s (error code %d)", label, class(future)[1], event, where, result)
       if (debug) mdebug(msg)
       if (state %in% "canceled") {
         result <- FutureCanceledError(msg, future = future)
