@@ -133,6 +133,34 @@ withCallingHandlers({
 print(msgs)
 stopifnot(identical(v, 42L), identical(msgs, "M\n"))
 
+## resolved() / result() on an already-collected future must NOT steal
+## immediateConditions written by another running future
+f1 <- future(1L)
+stopifnot(identical(value(f1), 1L))
+
+f2 <- future({
+  m <- simpleMessage("FROM_F2\n")
+  class(m) <- c(class(m), "immediateCondition")
+  message(m)
+  Sys.sleep(0.5)
+  2L
+})
+Sys.sleep(0.25)
+
+stopifnot(isTRUE(resolved(f1)))
+r1 <- result(f1)
+stopifnot(length(r1[["conditions"]]) == 0L)
+
+msgs2 <- character(0L)
+withCallingHandlers({
+  v2 <- value(f2)
+}, message = function(c) {
+  msgs2 <<- c(msgs2, conditionMessage(c))
+  invokeRestart("muffleMessage")
+})
+print(msgs2)
+stopifnot(identical(v2, 2L), identical(msgs2, "FROM_F2\n"))
+
 plan(sequential)
 
 message("- Relaying of immediateCondition:s ... DONE")

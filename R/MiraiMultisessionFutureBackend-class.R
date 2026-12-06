@@ -73,6 +73,11 @@ nbrOfFreeWorkers.MiraiMultisessionFutureBackend <- function(evaluator, backgroun
 #' @importFrom future resolved
 #' @export
 resolved.MiraiMultisessionFuture <- function(x, .signalEarly = TRUE, ...) {
+  if (!is.null(x[["result"]])) {
+    if (.signalEarly) signalEarly(x, ...)
+    return(TRUE)
+  }
+
   resolved <- NextMethod()
   
   ## Collect and relay immediateCondition if they exist
@@ -92,6 +97,8 @@ resolved.MiraiMultisessionFuture <- function(x, .signalEarly = TRUE, ...) {
 #' @keywords internal
 #' @export
 result.MiraiMultisessionFuture <- function(future, ...) {
+  if (!is.null(future[["result"]])) return(NextMethod())
+
   result <- NextMethod()
 
   ## Collect and relay immediateCondition if they exist
