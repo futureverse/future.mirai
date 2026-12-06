@@ -1,4 +1,5 @@
 ## Private functions imported from 'future'
+discardResultOfCanceledFuture <- import_future("discardResultOfCanceledFuture")
 readImmediateConditions <- import_future("readImmediateConditions")
 signalEarly <- import_future("signalEarly")
 prune_fcn <- import_future("prune_fcn")

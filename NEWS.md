@@ -9,6 +9,11 @@
 
 ## Bug Fixes
 
+ * `result()` on a canceled `mirai` future whose worker still produced
+   a `FutureResult` (e.g. `cancel(f, interrupt = FALSE)` or after
+   already collecting the result) returned the `FutureResult` instead
+   of signaling a `FutureCanceledError`.
+
  * `result()` on a canceled and interrupted mirai future signaled a
    `FutureInterruptError` instead of a `FutureCanceledError`.
 
