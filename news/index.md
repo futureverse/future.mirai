@@ -11,6 +11,17 @@
 
 ### Bug Fixes
 
+- [`resolved()`](https://future.futureverse.org/reference/resolved.html)
+  and [`result()`](https://future.futureverse.org/reference/result.html)
+  on an already-collected `mirai_multisession` future could read and
+  consume `immediateCondition`s written by other running futures.
+
+- [`result()`](https://future.futureverse.org/reference/result.html) on
+  a canceled `mirai` future whose worker still produced a `FutureResult`
+  (e.g. `cancel(f, interrupt = FALSE)` or after already collecting the
+  result) returned the `FutureResult` instead of signaling a
+  `FutureCanceledError`.
+
 - [`result()`](https://future.futureverse.org/reference/result.html) on
   a canceled and interrupted mirai future signaled a
   `FutureInterruptError` instead of a `FutureCanceledError`.

@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">future.mirai</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0-9013</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0-9024</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -75,7 +75,9 @@
 </ul></div>
 <div class="section level3">
 <h3 id="bug-fixes-development-version">Bug Fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
-<ul><li><p><code><a href="https://future.futureverse.org/reference/result.html" class="external-link">result()</a></code> on a canceled and interrupted mirai future signaled a <code>FutureInterruptError</code> instead of a <code>FutureCanceledError</code>.</p></li>
+<ul><li><p><code><a href="https://future.futureverse.org/reference/resolved.html" class="external-link">resolved()</a></code> and <code><a href="https://future.futureverse.org/reference/result.html" class="external-link">result()</a></code> on an already-collected <code>mirai_multisession</code> future could read and consume <code>immediateCondition</code>s written by other running futures.</p></li>
+<li><p><code><a href="https://future.futureverse.org/reference/result.html" class="external-link">result()</a></code> on a canceled <code>mirai</code> future whose worker still produced a <code>FutureResult</code> (e.g. <code>cancel(f, interrupt = FALSE)</code> or after already collecting the result) returned the <code>FutureResult</code> instead of signaling a <code>FutureCanceledError</code>.</p></li>
+<li><p><code><a href="https://future.futureverse.org/reference/result.html" class="external-link">result()</a></code> on a canceled and interrupted mirai future signaled a <code>FutureInterruptError</code> instead of a <code>FutureCanceledError</code>.</p></li>
 <li><p><code><a href="https://future.futureverse.org/reference/FutureBackend-class.html" class="external-link">listFutures()</a></code> did not list the active futures of the backend.</p></li>
 </ul></div>
 </div>
