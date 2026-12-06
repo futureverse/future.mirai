@@ -475,3 +475,8 @@ class(mirai_cluster) <- c("mirai_cluster", "mirai", "multiprocess", "future", "f
 attr(mirai_cluster, "init") <- TRUE
 attr(mirai_cluster, "factory") <- MiraiFutureBackend
 attr(mirai_cluster, "tweakable") <- attr(MiraiFutureBackend, "tweakable")
+## Workaround for future (<= 1.83.0) + R (4.1.0-4.5.3): ensure attribute names
+## differ from future::sequential so future:::all.equal.future() returns early
+## instead of comparing 'factory' function environments (which hits a base R
+## bug in all.equal.function() when current is NULL -> node stack overflow).
+attr(mirai_cluster, "untweakable") <- character(0L)
