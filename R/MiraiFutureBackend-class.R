@@ -182,18 +182,22 @@ resolved.MiraiFuture <- function(x, ...) {
     mdebugf_push("resolved() for %s ...", class(x)[1])
     on.exit(mdebug_pop())
   }
-  
-  resolved <- NextMethod()
-  if (resolved) {
-    if (debug) mdebug("already resolved")
-    return(TRUE)
-  }
-  
+
+  args <- list(...)
   if (x[["state"]] == "created") { # Not yet submitted to queue (iff lazy)
+    if (isFALSE(args[["run"]])) return(FALSE)
     if (debug) mdebug("just created; launching")
     x <- run(x)
     stopifnot(inherits(x[["mirai"]], "mirai"))
     return(FALSE)
+  }
+
+  early <- !isFALSE(args[[".signalEarly"]])
+
+  if (!is.null(x[["result"]]) || x[["state"]] %in% c("finished", "failed", "canceled", "interrupted")) {
+    if (debug) mdebug("already resolved")
+    if (early) signalEarly(x, ...)
+    return(TRUE)
   }
 
   if (debug) mdebug_push("mirai::unresolved() ...")
@@ -204,8 +208,11 @@ resolved.MiraiFuture <- function(x, ...) {
     mstr(res)
     mdebug_pop()
   }
-  
-  !res
+  res <- !res
+
+  if (res && early) signalEarly(x, ...)
+
+  res
 }
 
 

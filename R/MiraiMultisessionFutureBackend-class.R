@@ -78,7 +78,7 @@ resolved.MiraiMultisessionFuture <- function(x, .signalEarly = TRUE, ...) {
     return(TRUE)
   }
 
-  resolved <- NextMethod()
+  resolved <- NextMethod("resolved", x, .signalEarly = FALSE)
   
   ## Collect and relay immediateCondition if they exist
   conditions <- readImmediateConditions(signal = TRUE)

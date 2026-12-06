@@ -192,6 +192,15 @@ stopifnot(f[["state"]] %in% c("running", "finished"))
 v <- value(f)
 stopifnot(v == 42)
 
+## resolved() must not block when earlySignal = TRUE
+f_slow <- future({ Sys.sleep(2); 42L }, earlySignal = TRUE)
+t0 <- proc.time()[3]
+r <- resolved(f_slow)
+dt <- proc.time()[3] - t0
+message(sprintf("  resolved(f_slow) = %s in %.2fs", r, dt))
+stopifnot(isFALSE(r), dt < 1.5)
+stopifnot(identical(value(f_slow), 42L))
+
 plan(sequential)
 
 message("- resolved.MiraiFuture() for lazy future ... DONE")
