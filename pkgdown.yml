@@ -1,8 +1,8 @@
-pandoc: '3.12'
+pandoc: '3.14'
 pkgdown: 2.2.1
 pkgdown_sha: ~
 articles: {}
-last_built: 2026-12-06T21:23Z
+last_built: 2026-12-13T22:55Z
 urls:
   reference: https://future.mirai.futureverse.org/reference
   article: https://future.mirai.futureverse.org/articles
