@@ -1,8 +1,7 @@
 Package: future.mirai
 Version: 1.1.0-9025
-Depends:
-    future (>= 1.83.0)
 Imports:
+    future (>= 1.83.0),
     mirai (>= 2.2.0),
     parallelly,
     utils

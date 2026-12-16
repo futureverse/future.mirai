@@ -1,5 +1,12 @@
 # Version (development version)
 
+## Significant Changes
+
+ * **future** is now imported, not attached, when **future.mirai** is
+   loaded. Code that relied on `library(future.mirai)` also attaching
+   **future**, e.g. to call `plan()` or `future()` unqualified, now
+   needs `library(future)` or `future::` prefixes.
+
 ## Miscellaneous
 
  * Debug output is now controlled by R option `future.debug`, or
