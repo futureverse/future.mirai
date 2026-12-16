@@ -399,6 +399,8 @@ interruptFuture.MiraiFutureBackend <- function(backend, future, ...) {
 #' Slurm scheduler and then use these in futureverse.
 #'
 #' ```r
+#' library(future)
+#'
 #' # Here we give each worker 200 MiB of RAM and a maximum of one hour
 #' # to run. Unless we specify '--cpus-per-task=N', each mirai worker
 #' # is allotted one CPU core, which prevents nested parallelization. 

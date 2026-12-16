@@ -55,7 +55,9 @@ The second step is the same regardless of job scheduler.
 Here is an example for how to run parallel mirai workers on a
 Slurm scheduler and then use these in futureverse.
 
-\if{html}{\out{<div class="sourceCode r">}}\preformatted{# Here we give each worker 200 MiB of RAM and a maximum of one hour
+\if{html}{\out{<div class="sourceCode r">}}\preformatted{library(future)
+
+# Here we give each worker 200 MiB of RAM and a maximum of one hour
 # to run. Unless we specify '--cpus-per-task=N', each mirai worker
 # is allotted one CPU core, which prevents nested parallelization. 
 # R is provided via environment module 'r' on this cluster.
