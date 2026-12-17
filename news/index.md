@@ -23,6 +23,11 @@
 
 ### Bug Fixes
 
+- [`nbrOfFreeWorkers()`](https://future.futureverse.org/reference/nbrOfWorkers.html)
+  for `mirai_cluster` could report a worker as free right after a future
+  had been launched on it, because the mirai dispatcher had not yet
+  counted the task.
+
 - [`resolved()`](https://future.futureverse.org/reference/resolved.html)
   and [`result()`](https://future.futureverse.org/reference/result.html)
   on an already-collected `mirai_multisession` future could read and
