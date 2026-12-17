@@ -16,6 +16,10 @@
 
 ## Bug Fixes
 
+ * `nbrOfFreeWorkers()` for `mirai_cluster` could report a worker as
+   free right after a future had been launched on it, because the
+   mirai dispatcher had not yet counted the task.
+
  * `resolved()` and `result()` on an already-collected
    `mirai_multisession` future could read and consume
    `immediateCondition`s written by other running futures.

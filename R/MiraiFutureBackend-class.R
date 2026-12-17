@@ -150,9 +150,10 @@ nbrOfWorkers.MiraiFutureBackend <- function(evaluator) {
 }
 
 #' @importFrom future nbrOfFreeWorkers FutureError
-#' @importFrom mirai is_error_value status
+#' @importFrom mirai is_error_value status unresolved
 #' @export
 nbrOfFreeWorkers.MiraiFutureBackend <- function(evaluator, background = FALSE, ...) {
+  backend <- evaluator
   res <- status()
   daemons <- res[["daemons"]]
   if (is_error_value(daemons)) {
@@ -167,6 +168,14 @@ nbrOfFreeWorkers.MiraiFutureBackend <- function(evaluator, background = FALSE, .
   if (is.null(mirai)) return(0L)
   
   used <- mirai[["awaiting"]] + mirai[["executing"]]
+
+  ## The dispatcher may not yet have counted a just-launched task, so also
+  ## count the registered futures that are still running
+  reg <- backend[["reg"]]
+  futures <- FutureRegistry(reg, action = "list", earlySignal = FALSE)
+  running <- vapply(futures, FUN = function(f) unresolved(f[["mirai"]]), FUN.VALUE = NA)
+  used <- max(used, sum(running))
+
   workers <- max(0L, workers - used)
   stop_if_not(is.numeric(workers), is.finite(workers), workers >= 0)
   
